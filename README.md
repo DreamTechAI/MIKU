@@ -7,7 +7,7 @@
 
 <sup>1</sup> Nanjing University · <sup>2</sup> DreamTech · <sup>3</sup> Peking University · <sup>4</sup> The University of Hong Kong
 
-[![Paper](https://img.shields.io/badge/Paper-PDF-red)](docs/paper.pdf)
+[![Paper](https://img.shields.io/badge/Paper-arXiv-red)](https://arxiv.org/abs/2611.07354)
 [![Project](https://img.shields.io/badge/Project-Page-70bfa3)](https://dreamtechai.github.io/MIKU/)
 [![Dataset](https://img.shields.io/badge/Dataset-Hugging%20Face-FFD21E)](https://huggingface.co/datasets/linxizhilll/MIKU)
 [![Weights](https://img.shields.io/badge/Weights-Google%20Drive-4285F4)](https://drive.google.com/drive/folders/1SQHBXVere9HeXhrnrn0aG-2BZ7t-kb7B?usp=sharing)
@@ -22,7 +22,7 @@ MIKU generates multi-view albedo from a reference image and mesh geometry, predi
 
 ## News
 
-- **[2026-11-01]** [MIKU weights](https://drive.google.com/drive/folders/1SQHBXVere9HeXhrnrn0aG-2BZ7t-kb7B?usp=sharing) are available, including the optional 4-step Turbo albedo adapter. Base remains the default.
+- **[2026-11-01]** We have released [MIKU weights](https://drive.google.com/drive/folders/1SQHBXVere9HeXhrnrn0aG-2BZ7t-kb7B?usp=sharing) for the version trained on publicly available data, including the optional 4-step Turbo albedo adapter. Base remains the default.
 - **[2026-10-31]** Inference code is available.
 
 ## Open Material Studio
