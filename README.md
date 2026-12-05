@@ -54,7 +54,7 @@ python -m pip install -r requirements.txt
 bash scripts/build_miku_extensions.sh
 ```
 
-The build produces the custom CUDA rasterizer and C++ UV inpainting module inside the checkout. It detects the visible GPU architecture. For a build machine without a visible GPU, set `TORCH_CUDA_ARCH_LIST` for the target hardware. Set `CUDA_HOME` if the toolkit is not at `/usr/local/cuda`, and `MAX_JOBS` to control compiler parallelism.
+The build compiles the MIKU visibility kernel into PyTorch's extension cache. It detects the visible GPU architecture. For a build machine without a visible GPU, set `TORCH_CUDA_ARCH_LIST` for the target hardware. Set `CUDA_HOME` if the toolkit is not at `/usr/local/cuda`, `TORCH_EXTENSIONS_DIR` to choose a writable build cache, and `MAX_JOBS` to control compiler parallelism. Vertex inpainting uses Numba and compiles on its first call; set `NUMBA_CACHE_DIR` to choose its cache directory. Neither step downloads model weights.
 
 ### AutoPack source and installation
 
@@ -217,9 +217,10 @@ MIKU/
 ├── cfgs/miku.yaml                  # default Base inference
 ├── cfgs/miku_turbo.yaml            # optional 4-step Turbo albedo inference
 ├── miku/                           # model forward and strict checkpoint loading
+│   ├── surface/                    # compatible rendering, baking, inpainting and export
+│   │   └── native/                 # MIKU CUDA visibility kernel
 │   └── vendor/dinov2/              # inference backbone subset + license
-├── DifferentiableRenderer/         # rendering, UV baking and inpainting
-├── custom_rasterizer/              # CUDA extension source
+├── DifferentiableRenderer/         # compatibility imports for previous callers
 ├── extra_libs/AutoPack/             # standalone C++ packing source and install guide
 ├── utils/                          # view packing, masking and UV utilities
 ├── scripts/                        # build and inference launchers
@@ -231,6 +232,18 @@ MIKU/
 ```
 
 Checkpoints, local inference runs and locally built inference extensions are excluded from version control. The viewer runtime and generated axe demo are included for immediate preview.
+
+## Compatibility and license
+
+The surface runtime is reimplemented under [Apache 2.0](LICENSE), retaining the original model forward paths, weights, packing, camera order and sampling settings. It reuses projection geometry between albedo and MR and removes redundant intermediate composites. The default Base and optional Turbo commands above are unchanged. Numerical conventions and the scope of exact-output validation are documented in [surface compatibility](docs/surface-compatibility.md).
+
+Compare two completed runs without a perceptual tolerance:
+
+```bash
+python tools/compare_inference_outputs.py outputs/before outputs/after --report outputs/comparison.json
+```
+
+The comparison checks pixels, prediction arrays, mesh geometry and embedded GLB materials. Third-party code, model weights and assets retain their own licenses; see [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Acknowledgments
 

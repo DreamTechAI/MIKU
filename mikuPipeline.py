@@ -1,4 +1,4 @@
-"""Miku albedo -> PBR MR -> MaterialMVP UV baking and inpainting."""
+"""MIKU albedo -> PBR MR -> compatible surface baking and export."""
 
 import json
 import os
@@ -8,10 +8,10 @@ import time
 from PIL import Image
 
 from miku_config import MikuConfig
-from textureGenPipeline import MaterialMVPPipeline
+from miku.surface.pipeline import SurfacePipeline
 
 
-class MikuPipeline(MaterialMVPPipeline):
+class MikuPipeline(SurfacePipeline):
     def __init__(self, config=None, load_models=True):
         config = config or MikuConfig()
         if hasattr(config, "resolve_paths"):

@@ -57,12 +57,12 @@ class StageTests(unittest.TestCase):
             def close(self):
                 events.append("mr_close")
 
-        base_module = ModuleType("textureGenPipeline")
-        base_module.MaterialMVPPipeline = Base
+        base_module = ModuleType("miku.surface.pipeline")
+        base_module.SurfacePipeline = Base
         mr_module = ModuleType("utils.miku_pbr_utils")
         mr_module.MikuPBRDiffusionNet = MR
         self.patcher = patch.dict("sys.modules", {
-            "textureGenPipeline": base_module, "utils.miku_pbr_utils": mr_module,
+            "miku.surface.pipeline": base_module, "utils.miku_pbr_utils": mr_module,
         })
         self.patcher.start()
         self.addCleanup(self.patcher.stop)
