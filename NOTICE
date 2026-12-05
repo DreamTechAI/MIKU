@@ -1,0 +1,13 @@
+MIKU
+Copyright 2026 MIKU contributors
+
+Newly authored MIKU source, including miku/surface/, is provided under the
+Apache License, Version 2.0. Retained third-party code and assets remain
+subject to their original notices and licenses; see THIRD_PARTY_NOTICES.md.
+Model weights, datasets and example assets are not relicensed by this notice.
+
+The surface runtime replaces components in the earlier MaterialMVP-derived
+release. MaterialMVP is acknowledged for that earlier implementation and the
+behavior used as a compatibility reference. This is a compatibility rewrite
+informed by the prior source and measured outputs, not a clean-room provenance
+certification or a claim that the underlying algorithms are novel.

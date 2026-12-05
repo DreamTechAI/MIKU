@@ -1,0 +1,144 @@
+{
+  "reference_commit": "719ebd0dd2f19a62c8b04306cd33497265bb7d3a",
+  "default_axe_full_run": {
+    "equal": true,
+    "checks": 54,
+    "albedo_steps": 10,
+    "mr_steps": 20,
+    "seed_albedo": 0,
+    "seed_mr": 99,
+    "glb_before_sha256": "bc43472a6d133a257922162138d62f52a3e082cc960a08f49cfdee6f198ef93b",
+    "glb_after_sha256": "bc43472a6d133a257922162138d62f52a3e082cc960a08f49cfdee6f198ef93b"
+  },
+  "axe_surface_checks": {
+    "normal_00": true,
+    "normal_01": true,
+    "normal_02": true,
+    "normal_03": true,
+    "normal_04": true,
+    "normal_05": true,
+    "position_00": true,
+    "position_01": true,
+    "position_02": true,
+    "position_03": true,
+    "position_04": true,
+    "position_05": true,
+    "masks_00": true,
+    "masks_01": true,
+    "masks_02": true,
+    "masks_03": true,
+    "masks_04": true,
+    "masks_05": true,
+    "vtx_pos": true,
+    "pos_idx": true,
+    "vtx_uv": true,
+    "uv_idx": true,
+    "tex_position": true,
+    "tex_grid": true,
+    "albedo_baked": true,
+    "albedo_mask": true,
+    "albedo_filled": true,
+    "mr_baked": true,
+    "mr_mask": true,
+    "mr_filled": true
+  },
+  "warrior_200k_existing_uv_checks": {
+    "normal_00": true,
+    "normal_01": true,
+    "normal_02": true,
+    "normal_03": true,
+    "normal_04": true,
+    "normal_05": true,
+    "position_00": true,
+    "position_01": true,
+    "position_02": true,
+    "position_03": true,
+    "position_04": true,
+    "position_05": true,
+    "masks_00": true,
+    "masks_01": true,
+    "masks_02": true,
+    "masks_03": true,
+    "masks_04": true,
+    "masks_05": true,
+    "vtx_pos": true,
+    "pos_idx": true,
+    "vtx_uv": true,
+    "uv_idx": true,
+    "tex_position": true,
+    "tex_grid": true,
+    "albedo_baked": true,
+    "albedo_mask": true,
+    "albedo_filled": true,
+    "mr_baked": true,
+    "mr_mask": true,
+    "mr_filled": true
+  },
+  "tests": {
+    "repository": 32,
+    "model_and_packing": 21
+  },
+  "baseline_source_files": {
+    "DifferentiableRenderer/MeshRender.py": {
+      "expected": "3a0802f2ec5f28a6899859780832c1f934e0fa689a200b698e24c816b6c277a7",
+      "actual": "3a0802f2ec5f28a6899859780832c1f934e0fa689a200b698e24c816b6c277a7",
+      "equal": true
+    },
+    "DifferentiableRenderer/camera_utils.py": {
+      "expected": "fbb083f1a981a4ea8817ed446a276a7347c912b47ee491e848987f8c7ae448a8",
+      "actual": "fbb083f1a981a4ea8817ed446a276a7347c912b47ee491e848987f8c7ae448a8",
+      "equal": true
+    },
+    "DifferentiableRenderer/mesh_utils.py": {
+      "expected": "85561d8038ed3659dd98d548dfeb10e36920fbcef225c39a0072638ac72def85",
+      "actual": "85561d8038ed3659dd98d548dfeb10e36920fbcef225c39a0072638ac72def85",
+      "equal": true
+    },
+    "textureGenPipeline.py": {
+      "expected": "23093cd90eb2d16fadf7c0408e8374f5a8dc83073e6158375115f025b2654b60",
+      "actual": "23093cd90eb2d16fadf7c0408e8374f5a8dc83073e6158375115f025b2654b60",
+      "equal": true
+    },
+    "utils/pipeline_utils.py": {
+      "expected": "94d36ac39117141b6f180bae1106c51fa4a342a67f8c2469f6746fc2907448ea",
+      "actual": "94d36ac39117141b6f180bae1106c51fa4a342a67f8c2469f6746fc2907448ea",
+      "equal": true
+    },
+    "utils/uvwrap_utils.py": {
+      "expected": "39ba0814837a0e6f4209fb42dd290805c4f3487ee1ef1bd120698972a72424b7",
+      "actual": "39ba0814837a0e6f4209fb42dd290805c4f3487ee1ef1bd120698972a72424b7",
+      "equal": true
+    },
+    "miku/drop_transformer.py": {
+      "expected": "08e1de693dacd3c118869413793592c28de73d7383c497ae18a5fb4bf247f676",
+      "actual": "08e1de693dacd3c118869413793592c28de73d7383c497ae18a5fb4bf247f676",
+      "equal": true
+    },
+    "miku/pipeline_drop.py": {
+      "expected": "5bb7038a139fca5889799b87990ab1996aea6e78be5c53dd4bce941497bd3718",
+      "actual": "5bb7038a139fca5889799b87990ab1996aea6e78be5c53dd4bce941497bd3718",
+      "equal": true
+    },
+    "miku/pbr/pipeline_pbr.py": {
+      "expected": "14acf6dc22fb68d78866486ce9c42ac9c521ff1b02e2c55821a485d881154696",
+      "actual": "14acf6dc22fb68d78866486ce9c42ac9c521ff1b02e2c55821a485d881154696",
+      "equal": true
+    },
+    "miku/pbr/transformer_orm_compatible.py": {
+      "expected": "9c947cbbefb7fd3f1885e2d439680538db92ed3509883a5f9ca62539c4b542f5",
+      "actual": "9c947cbbefb7fd3f1885e2d439680538db92ed3509883a5f9ca62539c4b542f5",
+      "equal": true
+    },
+    "utils/miku_multiview_utils.py": {
+      "expected": "f18e14cfa2c552979b84e019262bfb0a73577e7b84ea2ba8222c347a75df384d",
+      "actual": "f18e14cfa2c552979b84e019262bfb0a73577e7b84ea2ba8222c347a75df384d",
+      "equal": true
+    },
+    "utils/miku_pbr_utils.py": {
+      "expected": "b95e8b78cd5026cc15d809b9126e6e16657edc536ecbdef1ab405b39b58f7a0b",
+      "actual": "b95e8b78cd5026cc15d809b9126e6e16657edc536ecbdef1ab405b39b58f7a0b",
+      "equal": true
+    }
+  },
+  "scope": "Observed exact equality on the stated inputs and environment; not a cross-platform guarantee."
+}

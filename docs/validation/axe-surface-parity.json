@@ -1,0 +1,1097 @@
+{
+  "equal": true,
+  "checks": {
+    "textured_mesh.glb:faces": {
+      "equal": true,
+      "before": {
+        "shape": [
+          50000,
+          3
+        ],
+        "dtype": "int64",
+        "sha256": "08d07c45eebba16fe5063e11281a1eaf8685ab9cb397e7dd676d46ee5972fc03"
+      },
+      "after": {
+        "shape": [
+          50000,
+          3
+        ],
+        "dtype": "int64",
+        "sha256": "08d07c45eebba16fe5063e11281a1eaf8685ab9cb397e7dd676d46ee5972fc03"
+      }
+    },
+    "textured_mesh.glb:image_0": {
+      "equal": true,
+      "before": {
+        "shape": [
+          2048,
+          2048,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "5c97e4660384648f60f62927a5c492f432bd1404cb906529926b520be2e6af30"
+      },
+      "after": {
+        "shape": [
+          2048,
+          2048,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "5c97e4660384648f60f62927a5c492f432bd1404cb906529926b520be2e6af30"
+      }
+    },
+    "textured_mesh.glb:image_1": {
+      "equal": true,
+      "before": {
+        "shape": [
+          2048,
+          2048,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "3a5adeaa2b3e5f0dba8808026eb4abb85fefbaeae008937c85db137823e94f62"
+      },
+      "after": {
+        "shape": [
+          2048,
+          2048,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "3a5adeaa2b3e5f0dba8808026eb4abb85fefbaeae008937c85db137823e94f62"
+      }
+    },
+    "textured_mesh.glb:materials": {
+      "equal": true,
+      "before": {
+        "shape": [
+          173
+        ],
+        "dtype": "uint8",
+        "sha256": "4e6aa6b33d615d67d75f34b2025b5e309bba83794794c01b2a7b1fa6f28d3218"
+      },
+      "after": {
+        "shape": [
+          173
+        ],
+        "dtype": "uint8",
+        "sha256": "4e6aa6b33d615d67d75f34b2025b5e309bba83794794c01b2a7b1fa6f28d3218"
+      }
+    },
+    "textured_mesh.glb:normals": {
+      "equal": true,
+      "before": {
+        "shape": [
+          33810,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "7705b8c494491fc463827ab9a5b780d1f90ce4f28fe11991d8a3d90ec8309e9c"
+      },
+      "after": {
+        "shape": [
+          33810,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "7705b8c494491fc463827ab9a5b780d1f90ce4f28fe11991d8a3d90ec8309e9c"
+      }
+    },
+    "textured_mesh.glb:uv": {
+      "equal": true,
+      "before": {
+        "shape": [
+          33810,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "0098e365a917aede912b6f95705d90d4647e298815f0e891cfed6deb07114ba5"
+      },
+      "after": {
+        "shape": [
+          33810,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "0098e365a917aede912b6f95705d90d4647e298815f0e891cfed6deb07114ba5"
+      }
+    },
+    "textured_mesh.glb:vertices": {
+      "equal": true,
+      "before": {
+        "shape": [
+          33810,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "773306a65e6566e804c02d5c8a5f2975e3f17b2faf31f5d3d61ec33cb39405e6"
+      },
+      "after": {
+        "shape": [
+          33810,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "773306a65e6566e804c02d5c8a5f2975e3f17b2faf31f5d3d61ec33cb39405e6"
+      }
+    },
+    "textured_mesh.mtl": {
+      "equal": true,
+      "before": {
+        "shape": [
+          161
+        ],
+        "dtype": "uint8",
+        "sha256": "21fb9072681d9e7e81d40ee7b1c2805741069e45d0351568a731f09703a0cbd9"
+      },
+      "after": {
+        "shape": [
+          161
+        ],
+        "dtype": "uint8",
+        "sha256": "21fb9072681d9e7e81d40ee7b1c2805741069e45d0351568a731f09703a0cbd9"
+      }
+    },
+    "textured_mesh.obj": {
+      "equal": true,
+      "before": {
+        "shape": [
+          3534260
+        ],
+        "dtype": "uint8",
+        "sha256": "f8a8d0e6b10e30f3b76e563de8513476848a9f98599c19566ae1b7118102d67f"
+      },
+      "after": {
+        "shape": [
+          3534260
+        ],
+        "dtype": "uint8",
+        "sha256": "f8a8d0e6b10e30f3b76e563de8513476848a9f98599c19566ae1b7118102d67f"
+      }
+    },
+    "textured_mesh.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          2048,
+          2048,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "5c97e4660384648f60f62927a5c492f432bd1404cb906529926b520be2e6af30"
+      },
+      "after": {
+        "shape": [
+          2048,
+          2048,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "5c97e4660384648f60f62927a5c492f432bd1404cb906529926b520be2e6af30"
+      }
+    },
+    "textured_mesh_debug/control.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1904,
+          1712,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "d41b5b7c5f40a4d098cd90bf29bd0f4848b5a2485222b571474844b5bbaacba6"
+      },
+      "after": {
+        "shape": [
+          1904,
+          1712,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "d41b5b7c5f40a4d098cd90bf29bd0f4848b5a2485222b571474844b5bbaacba6"
+      }
+    },
+    "textured_mesh_debug/generated.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1904,
+          1712,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "598cff9b381787d3496f7516e36598702f07e3c783c9bc259bf992d5d67b3502"
+      },
+      "after": {
+        "shape": [
+          1904,
+          1712,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "598cff9b381787d3496f7516e36598702f07e3c783c9bc259bf992d5d67b3502"
+      }
+    },
+    "textured_mesh_debug/masks_00.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "uint8",
+        "sha256": "73eac6b3c6045426bb16866d94088d75f244543cb5283e138530f09688adad1c"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "uint8",
+        "sha256": "73eac6b3c6045426bb16866d94088d75f244543cb5283e138530f09688adad1c"
+      }
+    },
+    "textured_mesh_debug/masks_01.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "uint8",
+        "sha256": "b8d2f204e481dcecc5ea07d275fdf766b5bf248347460595d687585ee75f5755"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "uint8",
+        "sha256": "b8d2f204e481dcecc5ea07d275fdf766b5bf248347460595d687585ee75f5755"
+      }
+    },
+    "textured_mesh_debug/masks_02.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "uint8",
+        "sha256": "482819414ca69724a41ac48ec2faf4fed10e5f08a24eec20bf4afb045700f927"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "uint8",
+        "sha256": "482819414ca69724a41ac48ec2faf4fed10e5f08a24eec20bf4afb045700f927"
+      }
+    },
+    "textured_mesh_debug/masks_03.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "uint8",
+        "sha256": "c51aff0943484becbe078a25dadf0670b7a411b7fb3a99b0f310bfcc7b631e5c"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "uint8",
+        "sha256": "c51aff0943484becbe078a25dadf0670b7a411b7fb3a99b0f310bfcc7b631e5c"
+      }
+    },
+    "textured_mesh_debug/masks_04.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "uint8",
+        "sha256": "5e08adbc56a74ac20a79028fa0040e28ba5bd2a75adab74984463a9278976ff3"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "uint8",
+        "sha256": "5e08adbc56a74ac20a79028fa0040e28ba5bd2a75adab74984463a9278976ff3"
+      }
+    },
+    "textured_mesh_debug/masks_05.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "uint8",
+        "sha256": "92ac8ea66b00a138617cb2e005a661dad7b8fa3a650738210296d1eac7457e98"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "uint8",
+        "sha256": "92ac8ea66b00a138617cb2e005a661dad7b8fa3a650738210296d1eac7457e98"
+      }
+    },
+    "textured_mesh_debug/normal_00.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "73e19b884a8f8d9311159c8bae8e095dac572f6750e9924c3c3e403af2b09080"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "73e19b884a8f8d9311159c8bae8e095dac572f6750e9924c3c3e403af2b09080"
+      }
+    },
+    "textured_mesh_debug/normal_01.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "910312053e0e48dcd77e03e1bf32d0d58210f9a7d083798ae6b8c6cee7fede8d"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "910312053e0e48dcd77e03e1bf32d0d58210f9a7d083798ae6b8c6cee7fede8d"
+      }
+    },
+    "textured_mesh_debug/normal_02.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "8ea1a001952b4ee400439a85e080e3ee599831de31ea9f2a96ea64da6dd71e27"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "8ea1a001952b4ee400439a85e080e3ee599831de31ea9f2a96ea64da6dd71e27"
+      }
+    },
+    "textured_mesh_debug/normal_03.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "384373fd68ce8504e1a4b362a26b3b02692cd62e7e66bd6742dd5decf9dc22e9"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "384373fd68ce8504e1a4b362a26b3b02692cd62e7e66bd6742dd5decf9dc22e9"
+      }
+    },
+    "textured_mesh_debug/normal_04.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "5b1288e1b97b3bde0f99e3e000cacf687126c5456c1895d522fff5a12c81bceb"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "5b1288e1b97b3bde0f99e3e000cacf687126c5456c1895d522fff5a12c81bceb"
+      }
+    },
+    "textured_mesh_debug/normal_05.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "29af0d7ab96b3611a14c07f6125f23d62eb6af47ea6f7ee873b29e196baf3080"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "29af0d7ab96b3611a14c07f6125f23d62eb6af47ea6f7ee873b29e196baf3080"
+      }
+    },
+    "textured_mesh_debug/pbr/background_mask.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          960,
+          864
+        ],
+        "dtype": "uint8",
+        "sha256": "5f79fa3c32df0caa4cfe7ec69df1828c82df36c0ade1f274d8002fc948167c83"
+      },
+      "after": {
+        "shape": [
+          960,
+          864
+        ],
+        "dtype": "uint8",
+        "sha256": "5f79fa3c32df0caa4cfe7ec69df1828c82df36c0ade1f274d8002fc948167c83"
+      }
+    },
+    "textured_mesh_debug/pbr/input_condition.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          960,
+          864,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "61f0ff8cb102c3c9a677aae1319aede0f588980eddf697fed5195cd49376dc2c"
+      },
+      "after": {
+        "shape": [
+          960,
+          864,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "61f0ff8cb102c3c9a677aae1319aede0f588980eddf697fed5195cd49376dc2c"
+      }
+    },
+    "textured_mesh_debug/pbr/mr_00.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "9ab6afa918f6b1ff0b00207742513613eb4f3645aeb22ceceb4f0b19380eef46"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "9ab6afa918f6b1ff0b00207742513613eb4f3645aeb22ceceb4f0b19380eef46"
+      }
+    },
+    "textured_mesh_debug/pbr/mr_01.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "aff9cc1b5f868f36850ce3c2b3450702be1f37e18195b4c93ebafaef450094b9"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "aff9cc1b5f868f36850ce3c2b3450702be1f37e18195b4c93ebafaef450094b9"
+      }
+    },
+    "textured_mesh_debug/pbr/mr_02.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "a1a6dad1478c4309623eca9f4d04bf29ff16573103b98fe62c40949bd5918c21"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "a1a6dad1478c4309623eca9f4d04bf29ff16573103b98fe62c40949bd5918c21"
+      }
+    },
+    "textured_mesh_debug/pbr/mr_03.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "7de43d8203d2e2c7fbc5d6a2e311b2f161619aed2c25587dc938790ec57b5330"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "7de43d8203d2e2c7fbc5d6a2e311b2f161619aed2c25587dc938790ec57b5330"
+      }
+    },
+    "textured_mesh_debug/pbr/mr_04.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "a52ce69a3f7128b9d8d6db6a9b81aa6ac936c73be240c065191adb208170adfa"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "a52ce69a3f7128b9d8d6db6a9b81aa6ac936c73be240c065191adb208170adfa"
+      }
+    },
+    "textured_mesh_debug/pbr/mr_05.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "ccbc165ff0d0c6421ae2510dbca4492699d8afe41c8ca370cb857157cc13583d"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "ccbc165ff0d0c6421ae2510dbca4492699d8afe41c8ca370cb857157cc13583d"
+      }
+    },
+    "textured_mesh_debug/pbr/predicted_metallic.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          960,
+          864
+        ],
+        "dtype": "uint8",
+        "sha256": "2cae297eaceb83c6750f6602a78f6ec27e20463cc33254a664d17047a1ee7df9"
+      },
+      "after": {
+        "shape": [
+          960,
+          864
+        ],
+        "dtype": "uint8",
+        "sha256": "2cae297eaceb83c6750f6602a78f6ec27e20463cc33254a664d17047a1ee7df9"
+      }
+    },
+    "textured_mesh_debug/pbr/predicted_orm.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          960,
+          864,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "ccd91c3102173537073c7430290c09331f2aeb0ccb69dbe16c55629e42463547"
+      },
+      "after": {
+        "shape": [
+          960,
+          864,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "ccd91c3102173537073c7430290c09331f2aeb0ccb69dbe16c55629e42463547"
+      }
+    },
+    "textured_mesh_debug/pbr/predicted_orm_raw.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          960,
+          864,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "5030e97deb9cb7bc16c8229a016537482ec4776aad4ae6dca38446947a502f3a"
+      },
+      "after": {
+        "shape": [
+          960,
+          864,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "5030e97deb9cb7bc16c8229a016537482ec4776aad4ae6dca38446947a502f3a"
+      }
+    },
+    "textured_mesh_debug/pbr/predicted_roughness.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          960,
+          864
+        ],
+        "dtype": "uint8",
+        "sha256": "c816def66a93970f34c972ca2d64aa9de7a36c5e364b6cc88f8bb86edf197182"
+      },
+      "after": {
+        "shape": [
+          960,
+          864
+        ],
+        "dtype": "uint8",
+        "sha256": "c816def66a93970f34c972ca2d64aa9de7a36c5e364b6cc88f8bb86edf197182"
+      }
+    },
+    "textured_mesh_debug/pbr/prediction_float32.npy": {
+      "equal": true,
+      "before": {
+        "shape": [
+          3,
+          960,
+          864
+        ],
+        "dtype": "float32",
+        "sha256": "c9b79010baa029adee65b9560d21bdc35f12dc48e5c879d98c9c0ed40c4dbb71"
+      },
+      "after": {
+        "shape": [
+          3,
+          960,
+          864
+        ],
+        "dtype": "float32",
+        "sha256": "c9b79010baa029adee65b9560d21bdc35f12dc48e5c879d98c9c0ed40c4dbb71"
+      }
+    },
+    "textured_mesh_debug/pbr/reference_prepared.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          512,
+          512,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "3e08cc45fc2a505cdc084c8a9d89ad47f0a217dacc6d45732967542bb1046d9b"
+      },
+      "after": {
+        "shape": [
+          512,
+          512,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "3e08cc45fc2a505cdc084c8a9d89ad47f0a217dacc6d45732967542bb1046d9b"
+      }
+    },
+    "textured_mesh_debug/position_00.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "80da825e4f5cf527ec90fae9341cc8bb3f7f5c89d18a3a0034cbfdd72c08cc2d"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "80da825e4f5cf527ec90fae9341cc8bb3f7f5c89d18a3a0034cbfdd72c08cc2d"
+      }
+    },
+    "textured_mesh_debug/position_01.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "f1eba304a4e9c9deb773fec9f2a204a4cf7afa440fda2bc17d90d188746d5c48"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "f1eba304a4e9c9deb773fec9f2a204a4cf7afa440fda2bc17d90d188746d5c48"
+      }
+    },
+    "textured_mesh_debug/position_02.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "527aba1a5eac267b55d6229995bfae199cead9fd8ce09ab8fa96ad42b5775fe7"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "527aba1a5eac267b55d6229995bfae199cead9fd8ce09ab8fa96ad42b5775fe7"
+      }
+    },
+    "textured_mesh_debug/position_03.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "67cd2ff677f2a67d6b7db1a91e3ba67ee22f207a093f0a03fda741722892fda6"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "67cd2ff677f2a67d6b7db1a91e3ba67ee22f207a093f0a03fda741722892fda6"
+      }
+    },
+    "textured_mesh_debug/position_04.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "96ede2fbd8508ae9e12497fb87a31d5c29602f6b5b7c84891b79188b4dbf09e6"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "96ede2fbd8508ae9e12497fb87a31d5c29602f6b5b7c84891b79188b4dbf09e6"
+      }
+    },
+    "textured_mesh_debug/position_05.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "4a95b672414a21cba45a2a93f42889518de780a177c15e041b610fbaf212aacf"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "4a95b672414a21cba45a2a93f42889518de780a177c15e041b610fbaf212aacf"
+      }
+    },
+    "textured_mesh_debug/reference.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "6785fcc431529f34cb00bb217c6ab5d49f2f54c9a5631ab71d9e541d2c7ce065"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "6785fcc431529f34cb00bb217c6ab5d49f2f54c9a5631ab71d9e541d2c7ce065"
+      }
+    },
+    "textured_mesh_debug/view_00.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "4b946cb26313f5ea792bfa1934e515664509a8a642fa42052eae6dd1c663952b"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "4b946cb26313f5ea792bfa1934e515664509a8a642fa42052eae6dd1c663952b"
+      }
+    },
+    "textured_mesh_debug/view_01.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "90a50032816c79d27a5438886e5428e1367a0a5e6767374c0c825180e64419b2"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "90a50032816c79d27a5438886e5428e1367a0a5e6767374c0c825180e64419b2"
+      }
+    },
+    "textured_mesh_debug/view_02.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "02d0ba93d64cf4abfeb5024ef055061575b6e3f2ff12544ae6a4fa00d76e76d1"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "02d0ba93d64cf4abfeb5024ef055061575b6e3f2ff12544ae6a4fa00d76e76d1"
+      }
+    },
+    "textured_mesh_debug/view_03.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "28a39be4683063ed32374b4550cf24aeafedee3be6895dc123aeeca54980b759"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "28a39be4683063ed32374b4550cf24aeafedee3be6895dc123aeeca54980b759"
+      }
+    },
+    "textured_mesh_debug/view_04.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "9f9a8ca92f46868ea8e1aef892830b4ae6486f1d9356da1414e84afd85ae649f"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "9f9a8ca92f46868ea8e1aef892830b4ae6486f1d9356da1414e84afd85ae649f"
+      }
+    },
+    "textured_mesh_debug/view_05.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "7c6109923c3b96117b7c1dd38c01a7d7cbb5e1df154bbc5d8ee3ce16832c1d72"
+      },
+      "after": {
+        "shape": [
+          1024,
+          1024,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "7c6109923c3b96117b7c1dd38c01a7d7cbb5e1df154bbc5d8ee3ce16832c1d72"
+      }
+    },
+    "textured_mesh_metallic.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "uint8",
+        "sha256": "0774dfba1977380f4c715858ae46721dfe3b4518a69567970534d7bad7153570"
+      },
+      "after": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "uint8",
+        "sha256": "0774dfba1977380f4c715858ae46721dfe3b4518a69567970534d7bad7153570"
+      }
+    },
+    "textured_mesh_metallic_roughness.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          2048,
+          2048,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "3a5adeaa2b3e5f0dba8808026eb4abb85fefbaeae008937c85db137823e94f62"
+      },
+      "after": {
+        "shape": [
+          2048,
+          2048,
+          3
+        ],
+        "dtype": "uint8",
+        "sha256": "3a5adeaa2b3e5f0dba8808026eb4abb85fefbaeae008937c85db137823e94f62"
+      }
+    },
+    "textured_mesh_roughness.png": {
+      "equal": true,
+      "before": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "uint8",
+        "sha256": "b3e8e47bbdb08b6c70edb1afd8ccd42a22aafe59e95b0e6785e5a738d201e54d"
+      },
+      "after": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "uint8",
+        "sha256": "b3e8e47bbdb08b6c70edb1afd8ccd42a22aafe59e95b0e6785e5a738d201e54d"
+      }
+    }
+  }
+}
