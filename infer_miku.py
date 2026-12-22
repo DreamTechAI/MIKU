@@ -35,8 +35,9 @@ def parse_args(argv=None):
     parser.add_argument("--pbr-checkpoint", help="Directory containing PBR LoRA and dino_linear.pt")
     parser.add_argument("--pbr-steps", type=int)
     parser.add_argument("--pbr-seed", type=int)
-    parser.add_argument("--pbr-mode", choices=("pack", "nonpack"),
-                        help="Default: pack (albedo atlas resized by 0.5); nonpack: 1536x1024 grid")
+    parser.add_argument("--pbr-mode", choices=("nonpack", "pack"),
+                        help="Use six 512x512 albedo views in a 1536x1024 grid (nonpack, default) "
+                             "or reuse the half-size albedo atlas (pack)")
     parser.add_argument("--pbr-background-white", action=argparse.BooleanOptionalAction, default=None,
                         help="Whiten MR background using geometry masks (default: enabled)")
     parser.add_argument("--no-glb", action="store_true")

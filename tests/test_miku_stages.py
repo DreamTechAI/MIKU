@@ -8,6 +8,8 @@ from unittest.mock import patch
 
 from PIL import Image
 
+from miku_config import MikuConfig
+
 
 class StageTests(unittest.TestCase):
     def setUp(self):
@@ -46,8 +48,13 @@ class StageTests(unittest.TestCase):
 
             def __call__(self, views, reference, **kwargs):
                 events.append("mr_predict")
-                test.assertIs(kwargs["packed_albedo"], image)
-                test.assertEqual(kwargs["packing_metadata"], MV.last_metadata)
+                if test.pipeline.config.pbr_mode == "pack":
+                    test.assertIs(kwargs["packed_albedo"], image)
+                    test.assertEqual(kwargs["packing_metadata"], MV.last_metadata)
+                else:
+                    test.assertIsNone(kwargs.get("packed_albedo"))
+                    test.assertIsNone(kwargs.get("packing_metadata"))
+                    test.assertEqual(views, [image] * 6)
                 test.assertIs(reference, image)
                 test.assertIs(kwargs["masks"], test.expected_masks)
                 if test.mr_fails:
@@ -73,6 +80,16 @@ class StageTests(unittest.TestCase):
         self.config = SimpleNamespace(pbr_enabled=True, pbr_mode="pack",
                                       pbr_checkpoint_path="/checkpoint", miku_debug_dir=None)
         self.pipeline = module.MikuPipeline(self.config, load_models=False)
+
+    def test_default_base_and_turbo_send_restored_views_to_mr(self):
+        cfgs = Path(__file__).resolve().parents[1] / "cfgs"
+        for config in (MikuConfig(), MikuConfig.from_yaml(cfgs / "miku.yaml"),
+                       MikuConfig.from_yaml(cfgs / "miku_turbo.yaml")):
+            with self.subTest(adapter=config.miku_lora_path):
+                self.assertEqual(config.pbr_mode, "nonpack")
+                self.pipeline.config = config
+                result = self.pipeline.predict_multiview(self.image, {"masks": None})
+                self.assertEqual(len(result["mr"]), 6)
 
     def test_models_release_before_next_stage_and_reload_for_next_mesh(self):
         for _ in range(2):

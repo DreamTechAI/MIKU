@@ -459,8 +459,7 @@ class MikuMultiviewDiffusionNet:
                 height=control.height, width=control.width,
                 guidance_scale=self.guidance_scale, num_inference_steps=self.steps,
                 generator=generator).images[0]
-        # Keep the native generated atlas for the downstream MR model so it
-        # does not need to unpack and resample these views a second time.
+        # Only the optional packed MR layout needs the original atlas.
         self.last_prediction = prediction
         views = unpack_miku_prediction(prediction, metadata)
         if debug_dir:

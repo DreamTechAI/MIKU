@@ -35,9 +35,9 @@ def prepare_pbr_reference(reference, size=512):
                         method=Image.Resampling.BILINEAR, color="white", centering=(0.5, 0.5))
 
 
-def prepare_pbr_atlas(albedo_views, masks=None, *, mode="pack", view_size=1024,
+def prepare_pbr_atlas(albedo_views, masks=None, *, mode="nonpack", view_size=1024,
                       packed_albedo=None, packing_metadata=None):
-    """Prepare the two user-selected MR layouts without changing RGB backgrounds.
+    """Build the MR input from six full camera frames by default.
 
     pack: resize the existing generated albedo atlas by exactly input-scale 0.5
     (round dimensions as eval_direct_pbr.py), then pad right/bottom to 16.

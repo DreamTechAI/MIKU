@@ -21,13 +21,17 @@ class PBRPackingTests(unittest.TestCase):
             result.append(image)
         return result
 
-    def test_nonpack_is_six_full_frames_in_row_major_grid(self):
+    def test_default_is_six_full_frames_in_row_major_grid(self):
         views = self.views()
-        atlas, metadata = prepare_pbr_atlas(views, mode="nonpack")
+        atlas, metadata = prepare_pbr_atlas(views)
+        self.assertEqual(metadata["mode"], "nonpack")
+        self.assertFalse(metadata["reused_albedo_atlas"])
         self.assertEqual(atlas.size, (1536, 1024))
         restored = unpack_pbr_prediction(atlas, metadata)
         self.assertEqual([view.size for view in restored], [(1024, 1024)] * 6)
         for index, view in enumerate(restored):
+            tile = atlas.crop(metadata["views"][index]["atlas_box"])
+            self.assertEqual(tile, views[index].resize((512, 512), Image.Resampling.BILINEAR))
             self.assertEqual(atlas.getpixel((index % 3 * 512 + 64, index // 3 * 512 + 64)),
                              (30 * index, 51, 91))
             self.assertEqual(view.getpixel((128, 128)), (30 * index, 51, 91))
@@ -81,7 +85,7 @@ class PBRPackingTests(unittest.TestCase):
         packed, metadata = pack_miku_conditions(views, views, view_size=64)
         metadata["views"][0]["view_index"] = 5
         with self.assertRaisesRegex(ValueError, "original camera mapping"):
-            prepare_pbr_atlas(views, packed_albedo=packed, packing_metadata=metadata)
+            prepare_pbr_atlas(views, mode="pack", packed_albedo=packed, packing_metadata=metadata)
         with self.assertRaisesRegex(ValueError, "exactly six"):
             prepare_pbr_atlas(views[:5], mode="nonpack")
 

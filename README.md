@@ -137,18 +137,20 @@ This runs **albedo → MR → UV baking → vertex/OpenCV inpainting → OBJ and
 | Albedo steps / seed / geometry CFG | 10 / 0 / 2.0 | `--steps 10 --seed 0 --guidance 2` |
 | Albedo packed canvas longest side | 2048 | `miku_max_canvas_size` in YAML |
 | PBR steps / seed | 20 / 99 | `--pbr-steps 20 --pbr-seed 99` |
-| PBR layout | `pack` | `--pbr-mode pack` or `--pbr-mode nonpack` |
+| PBR layout | `nonpack` (1536 × 1024) | `--pbr-mode pack` for the previous layout |
 | MR background whitening | enabled | `--no-pbr-background-white` to disable |
 | Model offload | model CPU offload | `--offload model` for albedo; `pbr_offload` in YAML |
 
-**Pack:** resize the generated albedo atlas to half its width and height, then pad the right/bottom edge to a multiple of 16. **Nonpack:** restore the six full camera frames, resize each to 512 × 512 and arrange a 3 × 2 **1536 × 1024** grid. Both layouts preserve view order and restore the original camera frames before baking.
+By default, MIKU unpacks the generated albedo atlas into six full camera views. It resizes each view to **512 × 512** and places views 0–2 in the first row and 3–5 in the second. MR inference runs on this **1536 × 1024** grid. MIKU then restores each MR view to its original camera resolution for baking.
+
+Use `--pbr-mode pack` to reproduce the previous layout, which halves the albedo atlas dimensions and pads the right and bottom edges to multiples of 16.
 
 The renderer's geometry masks are passed to MR postprocessing. Background pixels become white after prediction; foreground values are preserved. Raw float and PNG predictions are kept separately in the debug directory. Geometry CFG for albedo preserves the reference image and masks out geometry latents in the unconditional branch.
 
 ```bash
-# Run the default axe with a different weight directory and nonpack MR.
+# Run the axe with a different weight directory and the default six-view MR grid.
 bash scripts/run_miku.sh --weights-dir /path/to/checkpoints \
-  --pbr-mode nonpack --output outputs/nonpack/textured_mesh.obj
+  --output outputs/nonpack/textured_mesh.obj
 
 # Preview the default axe geometry without loading any model weights.
 bash scripts/run_miku.sh --conditions-only \
@@ -180,13 +182,13 @@ This runs the same complete **albedo → MR → UV baking → inpainting → OBJ
 | Precision | float16 | **bfloat16** |
 | Seed | 0 | 0 |
 
-Turbo uses the existing pipeline scheduler with `num_inference_steps=4`. At guidance 1.0, albedo prediction does not run the geometry-masked unconditional branch. Both configurations use packed albedo conditions, 1024 × 1024 geometry views, 2048 × 2048 UV textures, and the same **20-step pack-mode PBR adapter** with MR background whitening. Turbo's four-step setting applies to albedo only.
+Turbo uses the existing pipeline scheduler with `num_inference_steps=4`. At guidance 1.0, albedo prediction does not run the geometry-masked unconditional branch. Both configurations use packed albedo conditions, 1024 × 1024 geometry views, 2048 × 2048 UV textures, and **20 MR steps on the six-view grid** with background whitening. Turbo's four-step setting applies to albedo only.
 
-The Turbo configuration was verified with a complete Dragonbone Axe run, including four albedo steps, MR mask/channel checks and embedded GLB texture validation. Running `bash scripts/run_miku.sh` without `--config` continues to use Base.
+The earlier Turbo validation used `--pbr-mode pack` on the Dragonbone Axe, including four albedo steps, MR mask/channel checks and embedded GLB texture validation. Running `bash scripts/run_miku.sh` without `--config` continues to use Base.
 
 ### Default example output
 
-Six predicted views from the bundled axe example, using the default settings above. From top to bottom, the rows show **Albedo**, **Roughness**, and **Metallic**. These views are baked into the exported PBR GLB.
+The bundled axe preview shows the earlier `--pbr-mode pack` result. From top to bottom, the rows show **Albedo**, **Roughness**, and **Metallic**. These views are baked into the exported PBR GLB.
 
 ![Default axe output: six-view albedo, roughness and metallic predictions](assets/axe/pbr_predicted_views.png)
 
@@ -235,7 +237,7 @@ Checkpoints, local inference runs and locally built inference extensions are exc
 
 ## Compatibility and license
 
-The surface runtime is reimplemented under [Apache 2.0](LICENSE), retaining the original model forward paths, weights, packing, camera order and sampling settings. It reuses projection geometry between albedo and MR and removes redundant intermediate composites. The default Base and optional Turbo commands above are unchanged. Numerical conventions and the scope of exact-output validation are documented in [surface compatibility](docs/surface-compatibility.md).
+The [Apache 2.0](LICENSE) surface runtime reuses projection geometry between albedo and MR and removes redundant intermediate composites. To compare with the [original surface validation](docs/surface-compatibility.md), run with `--pbr-mode pack` and the same weights, camera order and sampling settings.
 
 Compare two completed runs without a perceptual tolerance:
 

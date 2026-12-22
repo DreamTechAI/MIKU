@@ -18,7 +18,7 @@ pbr_seed: 99
 pbr_dtype: bfloat16
 pbr_offload: model
 pbr_reference_size: 512
-pbr_mode: pack  # half-size albedo atlas; nonpack: six frames in a 1536x1024 grid
+pbr_mode: nonpack  # Six full 512x512 albedo views in a 1536x1024 grid.
 pbr_background_white: true  # Geometry-mask background becomes white after MR prediction.
 pbr_vae_tiling: false
 pbr_prompt: turn image to PBR Materials

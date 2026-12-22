@@ -30,8 +30,10 @@ class MikuPipeline(SurfacePipeline):
         if not self.config.pbr_enabled:
             return views
         model = self.models.pop("multiview_model")
-        packed_albedo = model.last_prediction
-        metadata = model.last_metadata
+        # The albedo model already restored the full camera frames in views.
+        use_pack = self.config.pbr_mode == "pack"
+        packed_albedo = model.last_prediction if use_pack else None
+        metadata = model.last_metadata if use_pack else None
         model.close()
         del model
         views["mr"] = self.predict_mr(

@@ -11,11 +11,11 @@ From the repository root, after installing the environment and placing the model
 bash scripts/run_miku.sh
 ```
 
-The default configuration uses 1024 × 1024 geometry views, 2048 × 2048 UV textures, pack-mode MR and geometry-mask background whitening. Outputs are written to `outputs/axe/`, including `textured_mesh.glb`.
+The default configuration uses 1024 × 1024 geometry views and 2048 × 2048 UV textures. MR inference uses six unpacked 512 × 512 albedo views in a 1536 × 1024 grid. Geometry masks whiten the background after prediction. Outputs are written to `outputs/axe/`, including `textured_mesh.glb`.
 
 ## Example output
 
-The six predicted views below are baked into the exported PBR GLB. Rows show **Albedo**, **Roughness**, and **Metallic** from top to bottom.
+The preview below uses the earlier `--pbr-mode pack` layout. Rows show **Albedo**, **Roughness**, and **Metallic** from top to bottom.
 
 ![Default axe output: six-view albedo, roughness and metallic predictions](pbr_predicted_views.png)
 

@@ -35,7 +35,7 @@ class MikuConfig:
     pbr_dtype: str = "bfloat16"
     pbr_offload: str = "model"
     pbr_reference_size: int = 512
-    pbr_mode: str = "pack"
+    pbr_mode: str = "nonpack"
     pbr_background_white: bool = True
     pbr_vae_tiling: bool = False
     pbr_prompt: str = "turn image to PBR Materials"
