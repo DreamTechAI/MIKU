@@ -30,7 +30,7 @@ class MikuConfig:
     pbr_checkpoint_path: str = "pbr"
     pbr_pretrained_path: str | None = None  # Use the same base as Miku unless explicitly overridden.
     pbr_dino_weights_path: str = "dinov2/dinov2_vitl14_reg4_pretrain.pth"
-    pbr_steps: int = 20
+    pbr_steps: int = 10
     pbr_seed: int = 99
     pbr_dtype: str = "bfloat16"
     pbr_offload: str = "model"

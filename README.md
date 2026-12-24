@@ -22,6 +22,7 @@ MIKU generates multi-view albedo from a reference image and mesh geometry, predi
 
 ## News
 
+- **[\[2026-12-22\]](https://github.com/DreamTechAI/MIKU/commit/b679fddc1bf61651adfb8e30e64691af08906f19)** The [PBR weights](https://drive.google.com/drive/folders/1SQHBXVere9HeXhrnrn0aG-2BZ7t-kb7B?usp=sharing) have been re-uploaded to resolve a version mismatch.
 - **[2026-11-01]** We have released [MIKU weights](https://drive.google.com/drive/folders/1SQHBXVere9HeXhrnrn0aG-2BZ7t-kb7B?usp=sharing) for the version trained on publicly available data, including the optional 4-step Turbo albedo adapter. Base remains the default.
 - **[2026-10-31]** Inference code is available.
 
@@ -136,7 +137,7 @@ This runs **albedo → MR → UV baking → vertex/OpenCV inpainting → OBJ and
 | UV texture | 2048 × 2048 | `--texture-size 2048` |
 | Albedo steps / seed / geometry CFG | 10 / 0 / 2.0 | `--steps 10 --seed 0 --guidance 2` |
 | Albedo packed canvas longest side | 2048 | `miku_max_canvas_size` in YAML |
-| PBR steps / seed | 20 / 99 | `--pbr-steps 20 --pbr-seed 99` |
+| PBR steps / seed | 10 / 99 | `--pbr-steps 10 --pbr-seed 99` |
 | PBR layout | `nonpack` (1536 × 1024) | `--pbr-mode pack` for the previous layout |
 | MR background whitening | enabled | `--no-pbr-background-white` to disable |
 | Model offload | model CPU offload | `--offload model` for albedo; `pbr_offload` in YAML |
@@ -182,7 +183,7 @@ This runs the same complete **albedo → MR → UV baking → inpainting → OBJ
 | Precision | float16 | **bfloat16** |
 | Seed | 0 | 0 |
 
-Turbo uses the existing pipeline scheduler with `num_inference_steps=4`. At guidance 1.0, albedo prediction does not run the geometry-masked unconditional branch. Both configurations use packed albedo conditions, 1024 × 1024 geometry views, 2048 × 2048 UV textures, and **20 MR steps on the six-view grid** with background whitening. Turbo's four-step setting applies to albedo only.
+Turbo uses the existing pipeline scheduler with `num_inference_steps=4`. At guidance 1.0, albedo prediction does not run the geometry-masked unconditional branch. Both configurations use packed albedo conditions, 1024 × 1024 geometry views, 2048 × 2048 UV textures, and **10 MR steps on the six-view grid** with background whitening. Turbo's four-step setting applies to albedo only.
 
 The earlier Turbo validation used `--pbr-mode pack` on the Dragonbone Axe, including four albedo steps, MR mask/channel checks and embedded GLB texture validation. Running `bash scripts/run_miku.sh` without `--config` continues to use Base.
 
