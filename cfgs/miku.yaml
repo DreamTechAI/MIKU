@@ -13,7 +13,7 @@ miku_reference_resize_mode: fit
 pbr_enabled: true
 pbr_checkpoint_path: pbr
 pbr_dino_weights_path: dinov2/dinov2_vitl14_reg4_pretrain.pth
-pbr_steps: 20
+pbr_steps: 10
 pbr_seed: 99
 pbr_dtype: bfloat16
 pbr_offload: model
