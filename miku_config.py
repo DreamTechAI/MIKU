@@ -11,13 +11,13 @@ class MikuConfig:
     multiview_backend: str = "miku"
     checkpoints_dir: str = field(default_factory=lambda: os.environ.get("MIKU_CHECKPOINT_DIR", "checkpoints"))
     miku_pretrained_path: str = "flux2-klein-base-9b"
-    miku_lora_path: str = "albedo/pytorch_lora_weights.safetensors"
+    miku_lora_path: str = "albedo_turbo/pytorch_lora_weights.safetensors"
     miku_lora_scale: float = 1.0
     miku_lora_weight_name: str = "pytorch_lora_weights.safetensors"
-    miku_steps: int = 10
-    miku_guidance_scale: float = 2.0
+    miku_steps: int = 4
+    miku_guidance_scale: float = 1.0
     miku_seed: int = 0
-    miku_dtype: str = "float16"
+    miku_dtype: str = "bfloat16"
     miku_offload: str = "model"
     miku_local_files_only: bool = True
     miku_max_canvas_size: int = 2048
@@ -27,10 +27,10 @@ class MikuConfig:
                         "clean and precise structures, high-frequency details preserved, no blur, no grain, "
                         "no artifacts, high SNR, accurate color reproduction, professional rendering quality")
     pbr_enabled: bool = True
-    pbr_checkpoint_path: str = "pbr"
+    pbr_checkpoint_path: str = "pbr_turbo"
     pbr_pretrained_path: str | None = None  # Use the same base as Miku unless explicitly overridden.
     pbr_dino_weights_path: str = "dinov2/dinov2_vitl14_reg4_pretrain.pth"
-    pbr_steps: int = 10
+    pbr_steps: int = 1
     pbr_seed: int = 99
     pbr_dtype: str = "bfloat16"
     pbr_offload: str = "model"
@@ -83,6 +83,14 @@ class MikuConfig:
                 raise ValueError("pbr_mode must be pack or nonpack")
             if not isinstance(self.pbr_background_white, bool):
                 raise ValueError("pbr_background_white must be a boolean")
+
+    def use_pbr_turbo(self):
+        """Select the one-step MR preset without changing the albedo settings."""
+        self.pbr_enabled = True
+        self.pbr_checkpoint_path = "pbr_turbo"
+        self.pbr_steps = 1
+        self.pbr_mode = "nonpack"
+        self.pbr_reference_size = 512
 
     def resolve_paths(self):
         """Resolve relative weights under checkpoints_dir, independent of cwd."""

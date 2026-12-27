@@ -9,7 +9,8 @@ REPO_ROOT = Path(__file__).resolve().parent
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", default=str(REPO_ROOT / "cfgs/miku.yaml"))
+    parser.add_argument("--config", default=str(REPO_ROOT / "cfgs/miku_turbo.yaml"),
+                        help="Inference configuration (default: Turbo, 4 albedo steps and 1 MR step)")
     parser.add_argument("--weights-dir", help="Checkpoint root; default: checkpoints/ or MIKU_CHECKPOINT_DIR")
     parser.add_argument("--mesh", help="Input mesh; default: bundled assets/axe/mesh.glb")
     parser.add_argument("--image", help="Reference image; default: bundled assets/axe/image.png; required with a custom --mesh unless --conditions-only")
@@ -31,7 +32,10 @@ def parse_args(argv=None):
     parser.add_argument("--render-size", type=int)
     parser.add_argument("--texture-size", type=int)
     parser.add_argument("--prompt")
-    parser.add_argument("--albedo-only", action="store_true", help="Skip PBR inference and export color only")
+    pbr = parser.add_mutually_exclusive_group()
+    pbr.add_argument("--albedo-only", action="store_true", help="Skip PBR inference and export color only")
+    pbr.add_argument("--pbr-turbo", action="store_true",
+                     help="Use one-step PBR Turbo with another albedo configuration")
     parser.add_argument("--pbr-checkpoint", help="Directory containing PBR LoRA and dino_linear.pt")
     parser.add_argument("--pbr-steps", type=int)
     parser.add_argument("--pbr-seed", type=int)
@@ -45,6 +49,11 @@ def parse_args(argv=None):
     parser.add_argument("--preview-port", type=int, default=8765,
                         help="Viewer port (default: 8765; 0 selects a free port)")
     args = parser.parse_args(argv)
+    if args.pbr_turbo:
+        if args.pbr_steps not in (None, 1):
+            parser.error("--pbr-turbo requires --pbr-steps 1")
+        if args.pbr_mode == "pack":
+            parser.error("--pbr-turbo requires --pbr-mode nonpack")
     if args.preview and (args.no_glb or args.conditions_only or args.mv_only):
         parser.error("--preview requires GLB export; omit --no-glb, --conditions-only and --mv-only")
     if not 0 <= args.preview_port <= 65535:
@@ -67,11 +76,11 @@ def parse_args(argv=None):
     return args
 
 
-def main():
-    args = parse_args()
-    output = Path(args.output).resolve()
+def inference_config(args):
     from miku_config import MikuConfig
     config = MikuConfig.from_yaml(args.config)
+    if args.pbr_turbo:
+        config.use_pbr_turbo()
     for source, target in {
         "steps": "miku_steps", "seed": "miku_seed", "guidance": "miku_guidance_scale",
         "lora_scale": "miku_lora_scale", "checkpoint": "miku_pretrained_path",
@@ -86,8 +95,15 @@ def main():
             setattr(config, target, getattr(args, source))
     if args.albedo_only:
         config.pbr_enabled = False
-    config.miku_debug_dir = str(Path(args.debug_dir).resolve() if args.debug_dir else output.with_suffix("")) + ("" if args.debug_dir else "_debug")
     config.__post_init__()
+    return config
+
+
+def main():
+    args = parse_args()
+    output = Path(args.output).resolve()
+    config = inference_config(args)
+    config.miku_debug_dir = str(Path(args.debug_dir).resolve() if args.debug_dir else output.with_suffix("")) + ("" if args.debug_dir else "_debug")
     if not args.conditions_only:
         config.validate_weights()
     output.parent.mkdir(parents=True, exist_ok=True)
