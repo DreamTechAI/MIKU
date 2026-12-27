@@ -1,8 +1,7 @@
 """Current albedo-to-MR inference with the Miku camera/atlas inverse mapping.
 
-G is roughness and B is metallic, as in glTF. Foreground predictions retain
-continuous values. Geometry masks optionally whiten the predicted background;
-the albedo model input and saved raw float prediction remain unchanged.
+MR output uses R = 1, G = roughness and B = metallic. Geometry masks can
+whiten the background without changing the saved full-precision MR grid.
 """
 from __future__ import annotations
 
@@ -109,7 +108,7 @@ def unpack_pbr_prediction(prediction, metadata):
 
 
 def prediction_to_image(prediction):
-    """Quantize only for PNG/baking, keeping the raw float prediction separately."""
+    """Quantize only for PNG/baking, keeping the float MR grid separately."""
     array = np.asarray(prediction)
     if array.ndim == 3:
         array = array.transpose(1, 2, 0)
@@ -280,6 +279,8 @@ class MikuPBRDiffusionNet:
             raise ValueError(f"Unexpected decoded PBR shape: {prediction.shape}")
         if not np.isfinite(prediction).all() or len(finite_steps) != self.steps:
             raise FloatingPointError("PBR prediction or denoising execution failed validation")
+        # Match the baked glTF texture in the float grid, PNGs and camera views.
+        prediction[0].fill(1.0)
         raw_orm = prediction_to_image(prediction)
         orm, views, model_mask = postprocess_pbr_prediction(
             raw_orm, metadata, masks, background_white=background_white)
@@ -292,10 +293,10 @@ class MikuPBRDiffusionNet:
             "vae_tiling": self.config.pbr_vae_tiling, "reference_size_wh": list(reference.size),
             "input_size_wh": list(condition.size), "prediction_shape_chw": list(prediction.shape),
             "prediction_finite": True, "denoising_finite_steps": len(finite_steps),
-            "channel_mapping": {"roughness": "G", "metallic": "B", "red": "unused by glTF MR"},
+            "channel_mapping": {"roughness": "G", "metallic": "B", "red": "constant 1.0"},
             "channel_ranges": {name: [float(prediction[i].min()), float(prediction[i].max())]
                                for i, name in enumerate(("red", "roughness", "metallic"))},
-            "raw_prediction": "prediction_float32.npy (CHW; no channel overrides)",
+            "raw_prediction": "prediction_float32.npy (CHW, R=1, before background whitening)",
             "background_white": background_white,
             "background_mask": "background_mask.png" if background_white else None,
             "background_policy": ("geometry mask > 0; whiten after raw inverse mapping at original resolution"
