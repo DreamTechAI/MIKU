@@ -9,13 +9,19 @@ from miku_config import MikuConfig
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", help="Check another inference configuration, e.g. cfgs/miku.yaml for Base")
     parser.add_argument("--weights-dir")
-    parser.add_argument("--albedo-only", action="store_true")
+    pbr = parser.add_mutually_exclusive_group()
+    pbr.add_argument("--albedo-only", action="store_true")
+    pbr.add_argument("--pbr-turbo", action="store_true", help="Check one-step PBR Turbo weights")
     args = parser.parse_args()
-    config = MikuConfig()
+    config = MikuConfig.from_yaml(args.config) if args.config else MikuConfig()
     if args.weights_dir:
         config.checkpoints_dir = args.weights_dir
-    config.pbr_enabled = not args.albedo_only
+    if args.pbr_turbo:
+        config.use_pbr_turbo()
+    elif args.albedo_only:
+        config.pbr_enabled = False
     try:
         config.validate_weights()
     except FileNotFoundError as error:

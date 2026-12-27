@@ -167,6 +167,7 @@ def verify(args):
     roughness = rgb(Path(str(stem) + "_roughness.png"))[..., 0]
     require(np.array_equal(embedded_base, sidecar_base), "Embedded albedo differs from PNG")
     require(np.array_equal(embedded_mr, sidecar_mr), "Embedded MR differs from PNG")
+    require(np.all(embedded_mr[..., 0] == 255), "GLB MR red channel must be 255")
     require(np.array_equal(embedded_mr[..., 1], roughness), "GLB G is not the roughness PNG")
     require(np.array_equal(embedded_mr[..., 2], metallic), "GLB B is not the metallic PNG")
 
@@ -195,6 +196,8 @@ def verify(args):
     prediction = np.load(pbr_debug / "prediction_float32.npy", allow_pickle=False)
     require(prediction.ndim == 3 and prediction.shape[0] == 3 and np.isfinite(prediction).all(),
             "Raw MR prediction has an invalid shape or nonfinite values")
+    if inference.get("channel_mapping", {}).get("red") == "constant 1.0":
+        require(np.all(prediction[0] == 1.0), "MR red channel must be 1.0")
     quantized = np.rint(np.clip(prediction.transpose(1, 2, 0), 0, 1) * 255).astype(np.uint8)
     background_white = inference.get("background_white", False)
     require(isinstance(background_white, bool), "background_white must be a boolean")
