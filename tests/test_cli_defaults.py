@@ -41,7 +41,7 @@ class CliDefaultsTests(unittest.TestCase):
         self.assertEqual(args.mesh, str(self.example / "mesh.glb"))
         self.assertEqual(args.image, str(self.example / "image.png"))
         self.assertEqual(args.output, str(self.root / "outputs/axe/textured_mesh.obj"))
-        self.assertEqual(args.config, str(self.root / "cfgs/miku.yaml"))
+        self.assertEqual(args.config, str(self.root / "cfgs/miku_turbo.yaml"))
 
     def test_custom_prediction_inputs_must_be_paired(self):
         self.assert_cli_error(["--mesh", str(self.example / "mesh.glb")],
@@ -66,6 +66,21 @@ class CliDefaultsTests(unittest.TestCase):
         self.assertEqual(args.steps, 5)
         self.assertTrue(args.mv_only)
         self.assertFalse(args.pbr_background_white)
+
+    def test_base_albedo_with_one_step_pbr(self):
+        base = Path(infer_miku.__file__).resolve().parent / "cfgs/miku.yaml"
+        args = infer_miku.parse_args(["--config", str(base), "--pbr-turbo", "--weights-dir", str(self.root)])
+        config = infer_miku.inference_config(args).resolve_paths()
+        self.assertEqual(Path(config.miku_lora_path).parent, self.root / "albedo")
+        self.assertEqual((config.miku_steps, config.miku_guidance_scale, config.miku_dtype),
+                         (10, 2.0, "float16"))
+        self.assertEqual(Path(config.pbr_checkpoint_path), self.root / "pbr_turbo")
+        self.assertEqual((config.pbr_steps, config.pbr_mode, config.pbr_reference_size), (1, "nonpack", 512))
+
+    def test_pbr_turbo_rejects_conflicting_options(self):
+        self.assert_cli_error(["--pbr-turbo", "--pbr-steps", "10"], "--pbr-steps 1")
+        self.assert_cli_error(["--pbr-turbo", "--pbr-mode", "pack"], "--pbr-mode nonpack")
+        self.assert_cli_error(["--pbr-turbo", "--albedo-only"], "--albedo-only")
 
     def test_conditions_only_does_not_require_reference_image(self):
         (self.example / "image.png").unlink()
